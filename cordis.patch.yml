@@ -1,0 +1,7 @@
+# 逐字审批模式：宿主钩子按 preset `defensive-programming` 认会话。
+- insert:
+    - id: dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy
+      name: dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy
+      config:
+        # 只认这个 preset 的会话
+        agentPreset: defensive-programming
