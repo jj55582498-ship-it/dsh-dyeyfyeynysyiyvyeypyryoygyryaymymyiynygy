@@ -135,8 +135,19 @@ export function apply(ctx, config = {}) {
     })
   }
 
-  const service = {
+  let firstPollLogged = false
+  class DefensiveApprovalService {
+    typertRemote = Object.freeze({
+      service: this,
+      serviceKey: SERVICE_NAME,
+      namespace: SERVICE_NAME,
+    })
+
     poll(signal) {
+      if (!firstPollLogged) {
+        firstPollLogged = true
+        trace('client poll connected')
+      }
       if (signal?.aborted) return Promise.resolve(null)
       if (queue.length > 0) return Promise.resolve(queue[0].payload)
       return new Promise((resolvePromise) => {
@@ -160,21 +171,26 @@ export function apply(ctx, config = {}) {
         }, 20_000)
         timer.unref?.()
       })
-    },
+    }
+
     decide(decision) {
+      trace(`decide id=${decision.id} allow=${decision.allow}`)
       const idx = queue.findIndex((entry) => entry.id === decision.id)
       if (idx < 0) return { ok: false }
       const [entry] = queue.splice(idx, 1)
       entry.resolve(decision.allow)
       return { ok: true }
-    },
+    }
+
     dispose() {
       for (const entry of [...queue]) entry.resolve(false)
       queue.length = 0
       for (const wake of [...waiters]) wake(null)
       waiters.clear()
-    },
+    }
   }
+
+  const service = new DefensiveApprovalService()
 
   ctx.provide(SERVICE_NAME, service)
   ctx.typert.register({
@@ -202,7 +218,7 @@ export function apply(ctx, config = {}) {
       let sawDeltaForIndex = new Set()
 
       const rejectAndStop = async function* () {
-        trace(`rejected at char #${charCount + 1}, kept=${approvedText.length}`)
+        trace(`rejected at char #${charCount}, kept=${approvedText.length}`)
         try { await iterator.return?.() } catch { /* ignore */ }
         if (approvedText.length > 0 && activeTextIndex !== null) {
           yield { type: 'block-end', index: activeTextIndex, block: { type: 'text', text: approvedText } }

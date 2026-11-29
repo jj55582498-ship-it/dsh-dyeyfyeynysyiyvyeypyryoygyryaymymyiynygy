@@ -146,14 +146,21 @@ window.__ModuleLoader__.load({
       inject: ['remote'],
       async apply(ctx) {
         const remote = ctx.get('remote')
-        if (!remote) return
+        if (!remote) {
+          console.warn('[dsh-defensive] remote service unavailable')
+          return
+        }
         try {
           await remote.$mount({ package: PACKAGE_NAME, descriptors: DESCRIPTORS })
-        } catch {
+        } catch (err) {
+          console.warn('[dsh-defensive] remote.$mount failed:', err)
           return
         }
         const api = ctx.get(`remote.${SERVICE_NAME}`)
-        if (!api) return
+        if (!api) {
+          console.warn(`[dsh-defensive] remote.${SERVICE_NAME} not found after mount`)
+          return
+        }
 
         const controller = new AbortController()
         let disposed = false
@@ -166,14 +173,20 @@ window.__ModuleLoader__.load({
           while (!disposed) {
             try {
               const res = await api.poll(controller.signal)
-              const req = res && typeof res === 'object' && 'ok' in res ? (res.ok ? res.value : null) : res
+              if (res && typeof res === 'object' && 'ok' in res && !res.ok) {
+                console.warn('[dsh-defensive] poll error:', res.error)
+                if (!disposed) await new Promise((r) => setTimeout(r, 800))
+                continue
+              }
+              const req = res && typeof res === 'object' && 'ok' in res ? res.value : res
               if (!req || !req.id) {
                 if (!disposed) await new Promise((r) => setTimeout(r, 150))
                 continue
               }
               const allow = await showApprovalModal(req)
               if (!disposed) await api.decide({ id: req.id, allow })
-            } catch {
+            } catch (err) {
+              console.warn('[dsh-defensive] loop error:', err)
               if (!disposed) await new Promise((r) => setTimeout(r, 800))
             }
           }
