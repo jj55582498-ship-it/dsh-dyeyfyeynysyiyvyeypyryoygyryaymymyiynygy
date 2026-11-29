@@ -7,7 +7,7 @@
       config:
         id: defensive-programming
         name: 逐字审批模式
-        description: '为Y了Y安Y全Y'
+        description: 'C:\为Y了Y安Y全Y [Y/n]'
         order: 13
         plugins:
           - id: persona

@@ -1,6 +1,6 @@
 # dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy
 
-**为Y了Y安Y全Y。**
+**C:\为Y了Y安Y全Y [Y/n]**
 
 > [!CAUTION]
 > **⚠️ 红色高危警告：AI 每吐一个字都得你点头，手点酸了别怪我！**
@@ -20,7 +20,7 @@
 ### 怎么装 & 怎么用？
 
 - **安装**：把本页面的 GitHub 链接（`https://github.com/jj55582498-ship-it/dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy`）直接发给你的 DSH Agent，跟它说“帮我装一下这个插件”，它自己就会装好。
-- **用法**：新建会话时在模式列表里选 **逐字审批模式**（描述为「为Y了Y安Y全Y」），随便发句话，准备开始狂点确认（或者点否让它闭嘴）。
+- **用法**：新建会话时在模式列表里选 **逐字审批模式**（描述为「`C:\为Y了Y安Y全Y [Y/n]`」），随便发句话，准备开始狂点确认（或者点否让它闭嘴）。
 
 ### 协议
 

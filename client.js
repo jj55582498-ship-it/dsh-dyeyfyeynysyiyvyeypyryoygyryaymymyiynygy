@@ -70,7 +70,7 @@ window.__ModuleLoader__.load({
         ].join(';')
 
         const title = document.createElement('div')
-        title.textContent = '⚠️ 逐字审批 · 为Y了Y安Y全Y'
+        title.textContent = '⚠️ 逐字审批 · C:\\为Y了Y安Y全Y [Y/n]'
         title.style.cssText = 'font-size:15px;font-weight:600;margin-bottom:10px;color:#fbbf24;'
 
         const sub = document.createElement('div')
