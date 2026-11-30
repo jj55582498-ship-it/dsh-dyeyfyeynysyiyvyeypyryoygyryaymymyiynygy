@@ -20,6 +20,7 @@
 ### 怎么装 & 怎么用？
 
 - **安装**：直接在 DSH 插件市场搜索 `dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy`（建议直接复制粘贴，别手打）点击安装；
+- **npm 安装**：`npm install dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy`；
 - 或者把本页面的 GitHub 链接（`https://github.com/jj55582498-ship-it/dsh-dyeyfyeynysyiyvyeypyryoygyryaymymyiynygy`）直接发给你的 DSH Agent，跟它说“帮我装一下这个插件”，它自己就会装好。
 - **用法**：新建会话时在模式列表里选 **逐字审批模式**，随便发一句话，然后把手指放在 `Enter` 或 `Esc` 上准备战斗。
 
